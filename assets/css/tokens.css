@@ -1,0 +1,263 @@
+/*
+ * Tokens: faces, scale, and the grounds.
+ *
+ * Each sheet is printed on its own ground: a deep colour and a texture that
+ * says something about the work (message lines, thread tracks, ruled paper,
+ * a ledger grid). A ground resolves to these roles, and every rule in
+ * explore.css / scenes.css reads only these:
+ *
+ *   --bg       the sheet itself
+ *   --ink      text, at AA or better on --bg
+ *   --ink-2    secondary text, AA on --bg
+ *   --accent   the trade, a lit stage, the thing to look at (AA as text)
+ *   --line     rules, tracks, outlines (decorative, not text)
+ *   --texture  a background-image stack drawn over --bg
+ *
+ * How a ground is made: it names a hue (--h), an accent hue (--ha) and a
+ * chroma (--c). The theme names lightness levels (--bg-l, --ink-l, …) that
+ * are chosen to clear WCAG AA at any hue. So adding a sheet means picking
+ * three numbers, and its contrast is already settled.
+ *
+ * Dark is the native theme; in light every ground becomes a tinted paper.
+ * Two exceptions hold in both themes: Who and Academics are always paper
+ * (the photo breathes), Threading is always near-black (it is the climax).
+ */
+
+/* ───────────────────────── faces ───────────────────────── */
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/instrument-serif-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("../fonts/archivo-variable.woff2") format("woff2-variations"), url("../fonts/archivo-variable.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../fonts/jetbrains-mono-variable.woff2") format("woff2-variations"), url("../fonts/jetbrains-mono-variable.woff2") format("woff2");
+}
+/* Metric-matched fallbacks, so the swap moves nothing. */
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 86%;
+  ascent-override: 106%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 101%;
+  ascent-override: 87%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --font-display: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --font-sign: "Archivo", "Archivo Fallback", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-xs: .75rem;
+  --text-sm: .875rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-statement: clamp(2.4rem, 1.4rem + 3.4vw, 4.8rem);
+  --text-hero: clamp(2.9rem, 1.2rem + 6vw, 7.4rem);
+
+  --space-2xs: .25rem;
+  --space-xs: .5rem;
+  --space-sm: .75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 5rem;
+
+  --gutter: clamp(1rem, .5rem + 3vw, 4rem);
+  --measure: 34rem;
+  --radius-sheet: 14px;
+  --rail-w: 0px;
+  --stage-h: 100svh;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-short: 180ms;
+
+  /* The colour the held sheet sinks into. */
+  --deep: oklch(8% 0.01 250);
+  --shadow-rise: 0 -18px 40px -12px oklch(0% 0 0 / .55), 0 -2px 0 0 oklch(100% 0 0 / .06);
+
+  /* Rail and controls float over every ground, so they carry their own. */
+  --chrome-bg: oklch(16% 0.01 250);
+  --chrome-ink: oklch(94% 0.01 250);
+  --chrome-ink-2: oklch(76% 0.015 250);
+  --chrome-accent: oklch(80% 0.14 35);
+  --chrome-line: oklch(36% 0.02 250);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Wells (code, logs, the tape board) are the ground pushed toward this tone. */
+  --well-tone: oklch(0% 0 0);
+  --well-amt: 24%;
+
+  color-scheme: dark;
+}
+
+/* ───────────────────────── levels ───────────────────────── */
+
+:root,
+[data-ground="threading"] {
+  --bg-l: 21%; --c-k: 1;
+  --ink-l: 96%; --ink-c: .012;
+  --ink2-l: 82%;
+  --acc-l: 84%; --acc-c: .14;
+  --line-l: 78%; --line-a: .26; --faint-a: .085;
+  --well-tone: oklch(0% 0 0); --well-amt: 24%;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg-l: 95.5%; --c-k: .38;
+    --ink-l: 22%; --ink-c: .06;
+    --ink2-l: 38%;
+    --acc-l: 46%; --acc-c: .14;
+    --line-l: 40%; --line-a: .24; --faint-a: .075;
+    --well-tone: oklch(25% 0.03 250); --well-amt: 6%;
+    --deep: oklch(30% 0.02 250);
+    --shadow-rise: 0 -16px 36px -14px oklch(20% 0.03 250 / .35);
+    --chrome-bg: oklch(98% 0.006 85);
+    --chrome-ink: oklch(22% 0.02 250);
+    --chrome-ink-2: oklch(42% 0.02 250);
+    --chrome-accent: oklch(50% 0.17 35);
+    --chrome-line: oklch(84% 0.01 250);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"],
+[data-ground="who"],
+[data-ground="academics"] {
+  --bg-l: 95.5%; --c-k: .38;
+  --ink-l: 22%; --ink-c: .06;
+  --ink2-l: 38%;
+  --acc-l: 46%; --acc-c: .14;
+  --line-l: 40%; --line-a: .24; --faint-a: .075;
+  --well-tone: oklch(25% 0.03 250); --well-amt: 6%;
+}
+:root[data-theme="light"] {
+  --deep: oklch(30% 0.02 250);
+  --shadow-rise: 0 -16px 36px -14px oklch(20% 0.03 250 / .35);
+  --chrome-bg: oklch(98% 0.006 85);
+  --chrome-ink: oklch(22% 0.02 250);
+  --chrome-ink-2: oklch(42% 0.02 250);
+  --chrome-accent: oklch(50% 0.17 35);
+  --chrome-line: oklch(84% 0.01 250);
+  color-scheme: light;
+}
+[data-ground="who"], [data-ground="academics"] { color-scheme: light; }
+[data-ground="threading"] { color-scheme: dark; }
+
+/* ───────────────────────── roles ───────────────────────── */
+
+:root, [data-ground] {
+  --bg: oklch(var(--bg-l) calc(var(--c) * var(--c-k)) var(--h));
+  --ink: oklch(var(--ink-l) var(--ink-c) var(--h));
+  --ink-2: oklch(var(--ink2-l) calc(var(--ink-c) * 1.6) var(--h));
+  --accent: oklch(var(--acc-l) var(--acc-c) var(--ha));
+  --accent-2: oklch(var(--acc-l) var(--acc-c) var(--hb, var(--ha)));
+  --line: oklch(var(--line-l) calc(var(--c) * .8 + .02) var(--h) / var(--line-a));
+  --faint: oklch(var(--line-l) calc(var(--c) * .8 + .02) var(--h) / var(--faint-a));
+  --glow: oklch(var(--acc-l) var(--acc-c) var(--ha) / .2);
+  --texture: none;
+}
+
+/* ───────────────────────── grounds ───────────────────────── */
+
+/* Contact: midnight, coral. */
+:root, [data-ground="contact"] {
+  --h: 268; --ha: 32; --hb: 75; --c: .03;
+  --texture: repeating-linear-gradient(0deg, var(--faint) 0 1px, transparent 1px 3px), radial-gradient(110% 80% at 75% 15%, var(--glow), transparent 60%);
+}
+/* Headline: ink black with a green-phosphor field of FIX messages and Java. */
+[data-ground="hero"] {
+  --h: 160; --ha: 150; --hb: 75; --c: .014;
+  --texture: repeating-linear-gradient(0deg, var(--faint) 0 1px, transparent 1px 3px), radial-gradient(120% 80% at 70% 10%, var(--glow), transparent 60%);
+}
+[data-ground="hero"] { --bg-l: 14%; }
+:root[data-theme="light"] [data-ground="hero"] { --bg-l: 96%; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) [data-ground="hero"] { --bg-l: 96%; } }
+
+/* Who: warm bone paper. */
+[data-ground="who"] {
+  --h: 80; --ha: 35; --c: .05;
+  --texture: radial-gradient(100% 80% at 20% 30%, oklch(99% 0.01 85 / .7), transparent 70%), repeating-linear-gradient(90deg, var(--faint) 0 1px, transparent 1px 5px);
+}
+
+/* Trading: deep navy, sky accent, message lines. */
+[data-ground="trading"] {
+  --h: 260; --ha: 225; --hb: 80; --c: .075;
+  --texture: repeating-linear-gradient(0deg, transparent 0 47px, var(--faint) 47px 48px), repeating-linear-gradient(90deg, transparent 0 239px, var(--faint) 239px 240px), radial-gradient(90% 70% at 85% 30%, var(--glow), transparent 70%);
+}
+
+/* Redesign: plum, rose accent, a blueprint grid. */
+[data-ground="redesign"] {
+  --h: 325; --ha: 355; --hb: 290; --c: .07;
+  --texture: repeating-linear-gradient(0deg, transparent 0 31px, var(--faint) 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, var(--faint) 31px 32px), radial-gradient(80% 60% at 20% 80%, var(--glow), transparent 70%);
+}
+
+/* Threading: near-black in both themes, one amber accent. */
+[data-ground="threading"] {
+  --h: 60; --ha: 70; --hb: 30; --c: .008; --bg-l: 11.5%;
+  --texture: radial-gradient(60% 50% at 72% 55%, oklch(45% 0.12 65 / .22), transparent 70%), radial-gradient(140% 100% at 50% 120%, oklch(0% 0 0 / .6), transparent 60%);
+}
+
+/* Digital Disputes: petrol teal, mint accent, thread tracks. */
+[data-ground="disputes"] {
+  --h: 210; --ha: 170; --hb: 85; --c: .06;
+  --texture: repeating-linear-gradient(0deg, transparent 0 69px, var(--faint) 69px 70px), repeating-linear-gradient(90deg, var(--faint) 0 14px, transparent 14px 28px);
+}
+
+/* Fraud · MasterCard: oxblood, gold accent, ruled paper. */
+[data-ground="ethoca"] {
+  --h: 22; --ha: 80; --hb: 40; --c: .085;
+  --texture: linear-gradient(90deg, transparent 0 calc(var(--gutter) + 2.5rem), oklch(70% 0.12 25 / .3) calc(var(--gutter) + 2.5rem) calc(var(--gutter) + 2.5rem + 1px), transparent 0), repeating-linear-gradient(0deg, transparent 0 31px, var(--faint) 31px 32px);
+}
+
+/* Identity: forest, lime accent, fine dots. */
+[data-ground="identity"] {
+  --h: 155; --ha: 125; --hb: 200; --c: .055;
+  --texture: radial-gradient(var(--line) 1px, transparent 1.4px) 0 0 / 18px 18px, radial-gradient(80% 60% at 80% 20%, var(--glow), transparent 70%);
+}
+
+/* Toolkit: graphite, orange accent, a ledger grid. */
+[data-ground="toolkit"] {
+  --h: 260; --ha: 50; --hb: 230; --c: .008;
+  --texture: repeating-linear-gradient(0deg, transparent 0 119px, var(--faint) 119px 120px), repeating-linear-gradient(90deg, transparent 0 119px, var(--faint) 119px 120px), repeating-linear-gradient(0deg, transparent 0 23px, oklch(var(--line-l) 0.01 260 / .04) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, oklch(var(--line-l) 0.01 260 / .04) 23px 24px);
+}
+
+/* Claude Code: indigo, cyan glow. */
+[data-ground="ai"] {
+  --h: 282; --ha: 205; --hb: 320; --c: .085;
+  --texture: radial-gradient(50% 45% at 30% 55%, var(--glow), transparent 70%), radial-gradient(var(--faint) 1px, transparent 1.5px) 0 0 / 22px 22px;
+}
+
+/* GitHub: warm charcoal, coral accent. */
+[data-ground="github"] {
+  --h: 40; --ha: 28; --hb: 150; --c: .012;
+  --texture: repeating-linear-gradient(135deg, var(--faint) 0 1px, transparent 1px 12px);
+}
+
+/* Academics: pale sky paper, ink blue, ruled. */
+[data-ground="academics"] {
+  --h: 240; --ha: 255; --hb: 25; --c: .06;
+  --texture: repeating-linear-gradient(0deg, transparent 0 31px, var(--faint) 31px 32px);
+}

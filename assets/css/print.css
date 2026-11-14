@@ -1,0 +1,30 @@
+/* Print: one clean column, resume-style. Pictures, chrome and the demo are dropped. */
+@page { margin: 16mm 18mm; }
+html, body { background: #fff !important; color: #111 !important; }
+* { box-shadow: none !important; text-shadow: none !important; }
+.hero, .face, .end-section, .foot, .plate { background: none !important; color: #111 !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; transform: none !important; }
+.hero::after, .face::before, .end-section::after, .shade,
+.hero-field, .ch-pic, .rail, .theme-toggle, .skip, .hero-scroll, .foot, .tech { display: none !important; }
+.sheet { margin: 0 !important; height: auto !important; }
+.sheet-inner, .end-inner { display: block !important; padding: 0 !important; max-width: none !important; min-height: 0 !important; }
+.hero-title { font-size: 22pt !important; margin-bottom: 4pt; }
+.hero-sign { font-size: 11pt; color: #333 !important; }
+.problem { margin-top: 10pt !important; }
+.say { font-size: 12pt !important; max-width: none !important; color: #111 !important; display: inline; }
+.say::after { content: " "; }
+.ch-head, .ch-notes, .who-text { display: block !important; }
+.sheet, .problem { break-inside: avoid; padding-top: 10pt !important; border-top: 0.5pt solid #bbb !important; margin-top: 10pt !important; }
+.ch-kicker { font-size: 9pt !important; color: #555 !important; }
+.ch-num { font-size: 11pt !important; color: #111 !important; }
+.ch-title { font-size: 14pt !important; margin: 2pt 0 4pt; color: #111 !important; }
+.ch-body, .ch-caption, .who-team, .contact-body { font-size: 10pt !important; max-width: none !important; color: #222 !important; }
+.ch-caption { border: 0 !important; padding: 0 !important; margin-top: 2pt !important; color: #555 !important; }
+.who-photo { display: none !important; }
+.who-lines li { font-size: 11pt !important; }
+.learning li { font-size: 10pt; padding: 2pt 0 !important; }
+.learn-year { font-size: 10pt !important; color: #111 !important; }
+.todo { border: 0 !important; color: #999 !important; }
+.contact { border: 0 !important; padding-top: 0 !important; }
+.contact-h { font-size: 14pt !important; }
+.contact-links a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; }
+a { color: #111 !important; text-decoration: none !important; }
