@@ -25,10 +25,10 @@ export const site = {
 };
 
 export const links = [
-  { id: 'email', label: 'Email', href: 'mailto:todo@example.com', text: 'TODO(santosh): email address', todo: true },
+  { id: 'email', label: 'Email', href: 'mailto:gsr.teja@gmail.com', text: 'gsr.teja@gmail.com' },
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/santoshgoteti/', text: 'linkedin.com/in/santoshgoteti' },
   { id: 'github', label: 'GitHub', href: 'https://github.com/Santoshrt999', text: 'github.com/Santoshrt999' },
-  { id: 'devto', label: 'dev.to', href: 'https://dev.to/TODO-santosh', text: 'TODO(santosh): dev.to URL', todo: true },
+  { id: 'devto', label: 'dev.to', href: 'https://dev.to/santosh_ravitejagoteti_', text: 'dev.to/santosh_ravitejagoteti_' },
   { id: 'resume', label: 'Resume', href: 'assets/resume/Santosh_Goteti_Resume.pdf', text: 'Download resume (PDF)', download: true, todo: true, note: 'TODO(santosh): add the PDF at assets/resume/Santosh_Goteti_Resume.pdf' },
 ];
 
@@ -146,22 +146,37 @@ export const work = [
   {
     id: 'redesign',
     numeral: '02',
-    name: 'Redesign',
+    name: 'Trade booking redesign',
     layout: 'flip',
     when: 'Barclays · in progress',
-    title: 'Redesigning booking so a trade books from a single message.',
+    title: 'Redesigning trade booking so the very first message books the trade to risk directly.',
     body: [
-      'Today a trade books only when two messages for it have found each other. I’m working on the in-house trade booking redesign, where a trade books from one message: nothing to pair, nothing left waiting for its other half.',
-      'My part: problem framing, UAT regression cycles, and prioritization with business stakeholders.',
+      'Today the two messages for a trade have to meet on the same worker thread before it can book. In the redesign, the very first message books the trade to risk directly and is saved to an in-memory cache backed by Redis; when the second arrives it finds the first there, knows it is the second, and is used to reconcile the trade and amend it with the additional details it carries.',
+      'My part: architecting it and writing the hands-on, production-grade code, along with problem framing, UAT regression cycles and prioritization with business stakeholders.',
     ],
-    stack: ['Design', 'Java', 'UAT', 'Stakeholders'],
-    caption: 'Fewer moving parts on the path that matters most.',
-    picture: { type: 'single', before: 'Today', after: 'Redesign', message: 'Message', wait: 'Pair · wait', book: 'Booked' },
+    stack: ['Java', 'Architecture', 'In-memory cache', 'Redis', 'UAT', 'Stakeholders'],
+    caption: 'Risk sees the trade on the first message; the second only reconciles and enriches it.',
+    picture: {
+      type: 'single',
+      before: 'Today',
+      after: 'Redesign',
+      message: 'Message',
+      wait: 'Pair · wait',
+      first: 'Message 1',
+      second: 'Message 2',
+      cache: 'Cache',
+      cacheSub: 'in-memory · Redis',
+      store: 'store',
+      lookup: 'found 1st',
+      book: 'Booked',
+      risk: 'Booked to risk',
+      paired: 'Reconcile · amend',
+    },
     facts: [
       'In-house trade booking redesign',
       'problem framing, UAT regression cycles, and cross-functional prioritization with business stakeholders',
     ],
-    fromSantosh: ['the redesign books from a single message'],
+    fromSantosh: ['architecting and hands-on production code on the redesign', 'first message books to risk directly and is cached in-memory and in Redis; the second finds it, reconciles, and amends the trade with additional details'],
   },
   {
     id: 'threading',
@@ -202,7 +217,7 @@ export const work = [
     numeral: '04',
     name: 'Recovery',
     rise: true,
-    when: 'My specialty · poison messages',
+    when: 'My specialty: Recovery & poison message handling',
     title: 'One bad message should never stop the line.',
     body: [
       'A malformed trade (an ID longer than its database column) failed on write, rolled back, and was redelivered forever: a poison message, with every trade behind it waiting.',
@@ -462,8 +477,8 @@ export const work = [
 export const contact = {
   id: 'contact',
   name: 'Contact',
-  heading: 'Let’s talk.',
-  body: 'If you’re hiring for Java, concurrency-heavy systems, or Java alongside AI, I’d like to hear from you.',
+  heading: 'I’d love to hear from you.',
+  body: 'If you’re a hiring manager or recruiter looking for a senior Java engineer, especially for concurrency-heavy, event-driven systems or for Java alongside AI, I’d be glad to talk. Thank you for reading this far.',
 };
 
 export const footer = {

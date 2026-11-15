@@ -213,3 +213,7 @@
 .rc-tray-s { font-size: 12px !important; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; fill: var(--ink-2) !important; }
 :root[data-theme="light"] .rc-retry-k { fill: oklch(48% 0.18 27) !important; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .rc-retry-k { fill: oklch(48% 0.18 27) !important; } }
+
+/* Redesign: the cache box. */
+.box.is-cache rect { fill: color-mix(in oklch, var(--bg), var(--accent-2) 16%); stroke: var(--accent-2); stroke-width: 1.8; }
+.box.is-cache .box-label { fill: var(--ink) !important; }

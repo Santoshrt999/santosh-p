@@ -73,22 +73,30 @@ const pictures = {
     );
   },
 
-  /** Redesign: today two messages are paired before booking; the redesign books one. */
+  /** Redesign: today two messages wait on a thread to pair; in the redesign the first books to risk and is cached, and the second completes the pair. */
   single(p) {
     return withArrows(
       'single',
-      '0 0 640 360',
+      '0 0 640 410',
       `<text class="pic-label" x="20" y="30">${esc(p.before)}</text>
       ${box(20, 50, 130, 44, p.message, 'is-dim')}${box(20, 120, 130, 44, p.message, 'is-dim')}
       <path class="wire is-dim" d="M150 72 C 190 72, 190 108, 230 108"/><path class="wire is-dim" d="M150 142 C 190 142, 190 108, 230 108"/>
       ${box(230, 84, 150, 48, p.wait, 'is-wait')}
       ${arrow('M380 108 H 446', 'is-dim')}
       ${chip(450, 90, 140, 36, p.book, 'is-dim')}
-      <line class="divider" x1="20" y1="204" x2="620" y2="204"/>
-      <text class="pic-label pic-label-accent" x="20" y="242">${esc(p.after)}</text>
-      ${box(20, 268, 130, 48, p.message, 'is-lit')}
-      ${arrow('M150 292 H 446', 'is-lit')}
-      ${chip(450, 274, 140, 36, p.book, 'chip-solid')}`,
+      <line class="divider" x1="20" y1="196" x2="620" y2="196"/>
+      <text class="pic-label pic-label-accent" x="20" y="232">${esc(p.after)}</text>
+      ${box(20, 248, 130, 40, p.first, 'is-lit')}
+      ${arrow('M150 268 H 436', 'is-lit')}
+      ${chip(440, 250, 170, 36, p.risk, 'chip-solid')}
+      ${arrow('M110 288 C 110 320, 180 322, 226 322', 'is-lit')}
+      <text class="rc-note" x="152" y="303">${esc(p.store)}</text>
+      ${box(20, 340, 130, 40, p.second, 'is-lit')}
+      ${arrow('M150 360 C 190 360, 190 352, 226 352', 'is-lit')}
+      <text class="rc-note" x="158" y="396">${esc(p.lookup)}</text>
+      ${box(230, 306, 170, 64, p.cache, 'is-cache box-display', p.cacheSub)}
+      ${arrow('M400 338 H 436', 'is-lit')}
+      ${chip(440, 320, 170, 36, p.paired, 'chip-accent')}`,
     );
   },
 
