@@ -8,9 +8,7 @@ Work through the steps in order. Each step ends with a check.
 
 ## Step 1 · Before going live (5 minutes)
 
-- [ ] **Resume PDF.** The contact block still shows `TODO(santosh): add the PDF…`. Either:
-  - export a **public-safe** resume (no internal system names) to `assets/resume/Santosh_Goteti_Resume.pdf`, then in `assets/js/content.js` remove `todo: true` and the `note` from the `resume` link; or
-  - delete the `resume` entry from `links` in `content.js`.
+- [ ] **Resume PDF:** removed from the page for now. To bring it back, add a public-safe PDF at `assets/resume/Santosh_Goteti_Resume.pdf` and a `resume` entry to `links` in `content.js`.
 - [ ] **Email on a public page** attracts some spam. Fine to keep; just be aware.
 - [ ] Rebuild and look at it locally: `./start.sh`
 - [ ] Commit and push.

@@ -29,7 +29,6 @@ export const links = [
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/santoshgoteti/', text: 'linkedin.com/in/santoshgoteti' },
   { id: 'github', label: 'GitHub', href: 'https://github.com/Santoshrt999', text: 'github.com/Santoshrt999' },
   { id: 'devto', label: 'dev.to', href: 'https://dev.to/santosh_ravitejagoteti_', text: 'dev.to/santosh_ravitejagoteti_' },
-  { id: 'resume', label: 'Resume', href: 'assets/resume/Santosh_Goteti_Resume.pdf', text: 'Download resume (PDF)', download: true, todo: true, note: 'TODO(santosh): add the PDF at assets/resume/Santosh_Goteti_Resume.pdf' },
 ];
 
 /**
