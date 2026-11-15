@@ -261,3 +261,12 @@
   --h: 240; --ha: 255; --hb: 25; --c: .06;
   --texture: repeating-linear-gradient(0deg, transparent 0 31px, var(--faint) 31px 32px);
 }
+
+/* Recovery: dark industrial steel, hazard amber, a red for the poison card. */
+[data-ground="recover"] {
+  --h: 235; --ha: 85; --hb: 27; --c: .02;
+  --texture:
+    repeating-linear-gradient(-45deg, oklch(80% 0.15 85 / .05) 0 14px, transparent 14px 28px) 0 0 / 100% 10px no-repeat,
+    repeating-linear-gradient(0deg, var(--faint) 0 1px, transparent 1px 4px),
+    radial-gradient(90% 70% at 25% 30%, oklch(var(--line-l) 0.03 235 / .1), transparent 70%);
+}

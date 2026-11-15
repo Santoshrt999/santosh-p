@@ -4,9 +4,10 @@
  *   wide    ≥ 1024px wide: the rail floats at the right edge
  *   narrow  < 1024px: the rail is a slim progress bar across the top
  *
- * (Static pass: motion is not wired yet. Every picture shows finished.)
+ * Motion (pinned vs none) is chosen and rebuilt by motion.js.
  */
 import { $, on } from './dom.js';
+import { startMotion } from './motion.js';
 
 const html = document.documentElement;
 const WIDE = matchMedia('(min-width: 1024px)');
@@ -34,10 +35,11 @@ function theme() {
   paint();
 }
 
-function mode() {
+function rail() {
   html.dataset.rail = WIDE.matches ? 'side' : 'bar';
 }
 
 theme();
-mode();
-on(WIDE, 'change', mode);
+rail();
+on(WIDE, 'change', rail);
+startMotion();

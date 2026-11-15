@@ -209,6 +209,37 @@ const pictures = {
     return `<div class="terminal"><p class="term-bar"><span></span><span></span><span></span><b>${esc(p.label)}</b></p><pre class="term-body"><code>${lines}</code></pre></div>`;
   },
 
+  /**
+   * Recovery: the finished frame. The repaired card has booked, the poison
+   * tray is empty with its alert raised, and the retry, drop and replay paths
+   * show what happened. scenes.js plays the story up to this frame.
+   */
+  conveyor(p) {
+    const card = (cls, x, id, extra = '') =>
+      `<g class="rc-card ${cls}" transform="translate(${x} 90)"><rect class="rc-face" width="88" height="40" rx="5"/>${extra}<text x="44" y="25" text-anchor="middle">${esc(id)}</text></g>`;
+    const flow = p.flow.map((id, i) => card('rc-flow', 560, id)).join('');
+    return withArrows(
+      'conveyor',
+      '0 0 640 400',
+      `<text class="pic-label" x="20" y="60">${esc(p.lane)}</text>
+      <line class="rc-lane" x1="20" y1="110" x2="620" y2="110"/>
+      <path class="rc-chevrons" d="M120 104 l6 6 l-6 6 M140 104 l6 6 l-6 6 M160 104 l6 6 l-6 6"/>
+      <path class="wire rc-retry" d="M340 88 C 340 34, 260 34, 260 88"/>
+      <text class="rc-note rc-retry-k" x="300" y="30" text-anchor="middle">${esc(p.retry)}</text>
+      <path class="wire rc-drop" d="M300 132 V 228"/>
+      <text class="rc-note rc-channel-k" x="312" y="186">${esc(p.channel)}</text>
+      <g class="rc-tray"><rect x="190" y="232" width="220" height="78" rx="8"/><text class="rc-tray-k" x="300" y="266" text-anchor="middle">${esc(p.tray)}</text><text class="rc-tray-s" x="300" y="290" text-anchor="middle">${esc(p.repo)}</text></g>
+      ${chip(428, 254, 150, 34, p.alert, 'chip-accent-2 rc-alert')}
+      <path class="wire rc-replay" d="M190 272 C 80 272, 36 220, 36 136"/>
+      <text class="rc-note rc-replay-k" x="92" y="226">${esc(p.replay)}</text>
+      ${flow}
+      ${chip(548, 92, 76, 36, p.booked, 'chip-solid rc-booked')}
+      ${card('rc-poison', 452, p.id, '<rect class="rc-bad" width="88" height="40" rx="5"/>')}
+      ${chip(20, 344, 290, 34, p.classes[0], 'chip-accent')}
+      ${chip(330, 344, 290, 34, p.classes[1], 'chip-accent-2')}`,
+    );
+  },
+
   /** Academics: the road from school to now. */
   timeline(p) {
     const stops = p.stops
@@ -280,18 +311,30 @@ const kicker = (w) =>
 function workSheet(w) {
   if (w.repos) return githubSheet(w);
   const body = w.body.map((p) => `<p class="ch-body">${text(p)}</p>`).join('');
+  const steps = w.steps?.length
+    ? `<ol class="steps">${w.steps.map((st) => `<li><b>${esc(st.name)}</b> ${text(st.text)}</li>`).join('')}</ol>`
+    : '';
+  const notes = w.notes?.length
+    ? `<h3 class="small-head">${esc(w.notesHeading)}</h3><ul class="pinboard">${w.notes
+        .map((n) => `<li class="pin pin-${n.tag.replace(/\s+/g, '-')}"><span class="pin-tag">${esc(n.tag)}</span><b class="pin-name">${esc(n.name)}</b><span class="pin-text">${text(n.text)}</span></li>`)
+        .join('')}</ul>`
+    : '';
+  const side = steps || notes;
+  const todos = [w.status, w.todo].filter(Boolean).map((t) => `<p class="ch-todo">${text(t)}</p>`).join('');
   const links = w.projectLinks?.length
     ? `<p class="ch-links">${w.projectLinks.map((l) => `<a href="${esc(l.href)}" rel="noopener">${esc(l.name)}</a>`).join('<span aria-hidden="true"> · </span>')}</p>`
     : '';
   return `
-<section class="sheet chapter" id="${w.id}" data-ground="${w.id}" data-scene="${w.id}"${w.layout ? ` data-layout="${w.layout}"` : ''} aria-labelledby="${w.id}-h">
-  ${plate(`${backgrounds[w.id] ? backgrounds[w.id](w.layout === 'flip') : ''}<div class="sheet-inner">
+<section class="sheet chapter" id="${w.id}" data-ground="${w.id}" data-scene="${w.id}"${w.layout ? ` data-layout="${w.layout}"` : ''}${w.rise ? ' data-rise' : ''} aria-labelledby="${w.id}-h">
+  ${plate(`${backgrounds[w.id] ? backgrounds[w.id](w.layout === 'flip') : ''}<div class="sheet-inner${w.steps?.length || w.notes?.length ? ' has-steps' : ''}">
     <header class="ch-head">
       ${kicker(w)}
       <h2 class="ch-title" id="${w.id}-h">${text(w.title)}</h2>
     </header>
-    <div class="ch-notes">${body}${stackList(w.stack)}<p class="ch-caption">${text(w.caption)}</p>${links}</div>
-    <div class="ch-pic" aria-hidden="true"><div class="demo">${pictures[w.picture.type](w.picture)}</div></div>
+    <div class="ch-notes">${body}${side ? '' : `${stackList(w.stack)}<p class="ch-caption">${text(w.caption)}</p>${todos}${links}`}</div>
+    <div class="ch-pic" aria-hidden="true"><div class="demo">${pictures[w.picture.type](w.picture)}</div></div>${
+      side ? `<div class="ch-side">${steps}${notes}${stackList(w.stack)}<p class="ch-caption">${text(w.caption)}</p>${todos}${links}</div>` : ''
+    }
   </div>`)}
 </section>`;
 }
