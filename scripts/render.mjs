@@ -481,6 +481,7 @@ ${contactSection()}
 <footer class="foot" data-ground="contact">
   <p>${esc(C.site.synthetic)}</p>
   <p>${esc(C.footer.built)} <a href="THIRD_PARTY_NOTICES.md">${esc(C.footer.notices)}</a></p>
+  <p>${esc(C.footer.rights)} <a href="LICENSE">${esc(C.footer.license)}</a></p>
 </footer>
 </body>
 </html>

@@ -481,6 +481,8 @@ export const contact = {
 };
 
 export const footer = {
+  rights: '© 2026 Santosh Goteti. All rights reserved.',
+  license: 'License',
   built: 'Plain HTML, CSS and ES modules. Type: Instrument Serif, Archivo, JetBrains Mono.',
   notices: 'Third-party notices',
 };
