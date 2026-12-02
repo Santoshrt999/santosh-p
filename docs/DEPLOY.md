@@ -19,12 +19,12 @@ Work through the steps in order. Each step ends with a check.
 
 ## Step 2 · Turn on GitHub Pages (free, ~2 minutes)
 
-1. Open https://github.com/Santoshrt999/santosh-portfolio → **Settings** → **Pages**.
+1. Open https://github.com/Santoshrt999/santosh-p → **Settings** → **Pages**.
 2. **Source:** *Deploy from a branch*.
 3. **Branch:** `main`, folder **`/ (root)`** → **Save**.
 4. Wait 1–3 minutes. The page shows *"Your site is live at …"*.
 
-Your site: **https://santoshrt999.github.io/santosh-portfolio/**
+Your site: **https://santoshrt999.github.io/santosh-p/**
 
 The repo must be **public** for free Pages.
 
