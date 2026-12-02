@@ -37,13 +37,25 @@ The repo must be **public** for free Pages.
 
 ---
 
+## Step 2b · Case-insensitive redirect (already set up)
+
+GitHub Pages paths are **case-sensitive**: `/santosh-p/` works, but `/SANTOSH-P` would 404. To catch capitalised links (from a printed resume, say), a second repo redirects them:
+
+- **Repo:** https://github.com/Santoshrt999/Santoshrt999.github.io (public; a local copy lives at `~/Santoshrt999.github.io`).
+- **Contents:** only `404.html` and `.nojekyll`. GitHub serves that `404.html` for any unmatched path on `santoshrt999.github.io`, and its script sends the visitor to the lowercase path (keeping any `?query` and `#hash`). A path that is already lowercase shows a "not found" note linking to the portfolio.
+- **Keep this repo.** Deleting it, renaming it, or making it private brings the 404 back for capitalised URLs.
+
+**Check:** opening `HTTPS://SANTOSHRT999.GITHUB.IO/SANTOSH-P` lands on `https://santoshrt999.github.io/santosh-p/`.
+
+---
+
 ## Step 3 · Pick a free domain
 
 There is no truly free `.com`. These are the real free options, best first:
 
 | Option | Address | Cost | Effort | Notes |
 |---|---|---|---|---|
-| **A. GitHub user site** | `santoshrt999.github.io` | Free | 2 min | Clean root URL, no sub-path. Uses your username. |
+| **A. GitHub user site** | `santoshrt999.github.io` | Free | 5 min | Clean root URL, no sub-path. Uses your username. That repo currently holds the redirect (Step 2b). |
 | **B. is-a.dev subdomain** | e.g. `santosh.is-a.dev` or `santoshgoteti.is-a.dev` | Free | 15 min + review wait | Looks like a personal domain. Reviewed by volunteers. |
 | C. Cloudflare Pages | `santosh-goteti.pages.dev` | Free | 10 min | Another host; only worth it if you want Cloudflare. |
 | D. Your own `.dev` / `.com` | `santoshgoteti.dev` | about $10–15 per year (not free) | 15 min | The most professional; renewal each year. |
@@ -56,16 +68,17 @@ Freenom (the old free `.tk` / `.ml` domains) no longer offers free registrations
 
 ## Step 4A · `santoshrt999.github.io` (instant)
 
-GitHub serves a repo named exactly `<username>.github.io` at the domain root.
+GitHub serves a repo named exactly `<username>.github.io` at the domain root. That name is already taken by the redirect repo from Step 2b, so you can't simply rename this repo to it.
 
-1. Repo **Settings** → **General** → **Repository name** → rename `santosh-portfolio` to **`Santoshrt999.github.io`** → **Rename**.
-2. Update your local remote:
+1. Decide what happens to the redirect. Moving the portfolio to the root means `/santosh-p/` would stop working, so the redirect repo would need to forward `/santosh-p/` to `/` instead of lowercasing paths.
+2. Delete or rename the redirect repo `Santoshrt999.github.io` (keep its `404.html` if you still want case-insensitive paths).
+3. In this repo: **Settings** → **General** → **Repository name** → rename `santosh-p` to **`Santoshrt999.github.io`** → **Rename**, then update your local remote:
    ```bash
    git remote set-url origin https://github.com/Santoshrt999/Santoshrt999.github.io.git
    ```
-3. **Settings → Pages**: confirm source is still `main` / root.
+4. **Settings → Pages**: confirm source is still `main` / root.
 
-**Check:** https://santoshrt999.github.io/ loads the site (the old `/santosh-portfolio/` URL stops working; GitHub redirects the repo, not the Pages URL).
+**Check:** https://santoshrt999.github.io/ loads the site. (Old `/santosh-p/` links stop working unless you add a redirect: GitHub redirects the repo, not the Pages URL.)
 
 ---
 
