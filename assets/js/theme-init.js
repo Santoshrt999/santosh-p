@@ -1,10 +1,7 @@
-/* Runs before first paint (a classic script, so it blocks): applies a saved theme, marks JS on. */
+/* Runs before first paint (a classic script, so it blocks): marks JS on. The site is always dark (data-theme on <html>). */
 (function () {
   var html = document.documentElement;
   html.classList.remove('no-js');
   html.classList.add('js');
-  try {
-    var saved = localStorage.getItem('theme');
-    if (saved === 'light' || saved === 'dark') html.dataset.theme = saved;
-  } catch (e) { /* storage unavailable: follow the system */ }
+  try { localStorage.removeItem('theme'); } catch (e) { /* storage unavailable */ }
 })();

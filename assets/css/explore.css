@@ -124,22 +124,6 @@ code, pre { font-family: var(--font-mono); font-variant-ligatures: none; }
 }
 .skip:focus { top: var(--space-sm); }
 
-.theme-toggle {
-  position: fixed; z-index: 60; top: var(--space-sm); right: var(--space-sm);
-  display: grid; place-items: center;
-  width: 2.75rem; height: 2.75rem; padding: 0;
-  border: 1px solid var(--chrome-line); border-radius: 50%;
-  background: var(--chrome-bg); color: var(--chrome-ink);
-  cursor: pointer;
-  transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
-}
-.theme-toggle:hover { border-color: var(--chrome-ink-2); transform: rotate(-12deg); }
-.theme-toggle:focus-visible { outline-color: var(--chrome-accent); }
-.theme-toggle svg { grid-area: 1 / 1; width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.theme-toggle .icon-moon { fill: currentColor; stroke: none; }
-.theme-toggle[data-showing="dark"] .icon-moon,
-.theme-toggle[data-showing="light"] .icon-sun,
-.theme-toggle:not([data-showing]) .icon-moon { display: none; }
 
 /* ───────────────────────── hero ───────────────────────── */
 
@@ -401,7 +385,6 @@ html[data-rail="side"] .rail-item.is-here .rail-meter { transform: scaleY(1); }
 /* ───────────────────────── small screens ───────────────────────── */
 
 @media (max-width: 640px) {
-  .theme-toggle { top: auto; bottom: var(--space-sm); }
   .contact-links li { grid-template-columns: minmax(0, 1fr); }
 }
 

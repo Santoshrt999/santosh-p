@@ -19,7 +19,6 @@ export const site = {
   pageTitle: 'Santosh Goteti · Senior Java Engineer',
   description:
     'Santosh Goteti, Senior Java Engineer: ten years of Java in banking across trading, fraud and disputes. Concurrency specialist, now building with Claude Code.',
-  themeLabel: { toLight: 'Switch to light theme', toDark: 'Switch to dark theme' },
   skip: 'Skip to the work',
   synthetic: 'Code, messages and identifiers in the pictures are illustrative samples, not production data.',
   url: 'https://santoshgoteti.pages.dev/',
