@@ -196,6 +196,8 @@
 @keyframes ai-drift { from { transform: translate(-6%, -4%) scale(1); } to { transform: translate(8%, 6%) scale(1.15); } }
 
 /* ───────────────────────── recovery · conveyor ───────────────────────── */
+/* Cards enter from off the left edge: clip them to the picture so they never cross the headline. */
+.pic-svg.conveyor { overflow: hidden; }
 
 .rc-lane { stroke: var(--ink-2); stroke-width: 3; opacity: .5; stroke-linecap: round; }
 .rc-chevrons { fill: none; stroke: var(--ink-2); stroke-width: 1.6; opacity: .45; }

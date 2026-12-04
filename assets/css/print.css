@@ -4,7 +4,7 @@ html, body { background: #fff !important; color: #111 !important; }
 * { box-shadow: none !important; text-shadow: none !important; }
 .hero, .face, .end-section, .foot, .plate { background: none !important; color: #111 !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; transform: none !important; }
 .hero::after, .face::before, .end-section::after, .shade,
-.hero-field, .ch-pic, .rail, .theme-toggle, .skip, .hero-scroll, .foot, .tech { display: none !important; }
+.hero-field, .ch-pic, .rail, .theme-toggle, .skip, .hero-scroll, .hero-cta, .foot, .tech { display: none !important; }
 .sheet { margin: 0 !important; height: auto !important; }
 .sheet-inner, .end-inner { display: block !important; padding: 0 !important; max-width: none !important; min-height: 0 !important; }
 .hero-title { font-size: 22pt !important; margin-bottom: 4pt; }

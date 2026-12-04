@@ -34,7 +34,7 @@ function recover(section, tl, gsap) {
     // Recover: repaired in the tray, replayed through the normal entry point, booked.
     .to(bad, { opacity: 0, duration: 0.4 }, 5)
     .fromTo([q('.rc-replay'), q('.rc-replay-k')], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 5.1)
-    .to(poison, { keyframes: [{ x: 20, y: 200, duration: 0.5 }, { x: -8, y: LANE, duration: 0.4 }, { x: 452, y: LANE, duration: 1, ease: 'power1.inOut' }] }, 5.4)
+    .to(poison, { keyframes: [{ x: 20, y: 200, duration: 0.5 }, { x: 20, y: LANE, duration: 0.4 }, { x: 452, y: LANE, duration: 1, ease: 'power1.inOut' }] }, 5.4)
     .fromTo(q('.rc-booked'), { scale: 1, transformOrigin: '50% 50%' }, { keyframes: [{ scale: 1.12, duration: 0.15 }, { scale: 1, duration: 0.25 }] }, 7.3)
     .to({}, { duration: 0.3 });
 }

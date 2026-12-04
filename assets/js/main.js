@@ -8,6 +8,7 @@
  */
 import { $, on } from './dom.js';
 import { startMotion } from './motion.js';
+import { startRail } from './rail.js';
 
 const html = document.documentElement;
 const WIDE = matchMedia('(min-width: 1024px)');
@@ -43,3 +44,4 @@ theme();
 rail();
 on(WIDE, 'change', rail);
 startMotion();
+startRail();

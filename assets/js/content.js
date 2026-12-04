@@ -22,6 +22,11 @@ export const site = {
   themeLabel: { toLight: 'Switch to light theme', toDark: 'Switch to dark theme' },
   skip: 'Skip to the work',
   synthetic: 'Code, messages and identifiers in the pictures are illustrative samples, not production data.',
+  url: 'https://santoshgoteti.pages.dev/',
+  shareImage: 'assets/img/share.jpg',
+  shareAlt: 'Santosh Goteti, Senior Java Engineer: I build Java systems that banks can’t afford to get wrong.',
+  jobTitle: 'Senior Java Engineer',
+  employer: 'Barclays',
 };
 
 export const links = [
@@ -68,6 +73,12 @@ export const hero = {
   summary:
     '10 years of Java in investment banking: trading, fraud and disputes. Concurrency is my specialty. Building with Claude Code is what I’m doing next.',
   scroll: 'Scroll through the work',
+  /** Buttons under the summary: ids from `links`, the first is the main one. */
+  cta: [
+    { link: 'email', label: 'Email me' },
+    { link: 'linkedin', label: 'LinkedIn' },
+    { link: 'github', label: 'GitHub' },
+  ],
   facts: ['10 years building and supporting mission-critical systems in investment banking', 'Assistant Vice President (AVP), Barclays Bank'],
 };
 
@@ -184,7 +195,7 @@ export const work = [
     when: 'My specialty',
     title: 'When two threads disagree, I find out why.',
     body: [
-      'A production race condition sent the two halves of a trade to different worker threads: the routing key was read one way from byte arrays, another from Strings, another from raw FIX. I found the root cause, made the extraction consistent, and wrote a basis-path test suite plus concurrency tests across unit, integration, whale and jcstress.',
+      'A production race condition sent the two halves of a trade to different worker threads: the routing key was read one way from byte arrays, another from Strings, another from raw FIX. I found the root cause, made the extraction consistent, and wrote a basis-path test suite plus concurrency tests across unit, integration and jcstress.',
       'The rule I design to: one key, one thread, so state changes happen in order. It’s been my thing since my first Java repos on concurrent collections and synchronization.',
     ],
     stack: ['Java concurrency', 'Thread affinity', 'jcstress', 'ThreadLocal', 'Basis-path testing'],
@@ -196,7 +207,7 @@ export const work = [
       key: 'DEMO-0001',
       halves: ['Message 1', 'Message 2'],
       lanes: ['worker-2', 'worker-3', 'worker-4'],
-      tests: ['Unit', 'Integration', 'Whale', 'jcstress'],
+      tests: ['Unit', 'Integration', 'jcstress'],
     },
     facts: [
       'production race condition',
@@ -216,7 +227,7 @@ export const work = [
     numeral: '04',
     name: 'Recovery',
     rise: true,
-    when: 'My specialty: Recovery & poison message handling',
+    when: 'Recovery & poison message handling',
     title: 'One bad message should never stop the line.',
     body: [
       'A malformed trade (an ID longer than its database column) failed on write, rolled back, and was redelivered forever: a poison message, with every trade behind it waiting.',
@@ -257,14 +268,14 @@ export const work = [
     title: 'Letting customers dispute a charge without calling the bank.',
     body: [
       'I designed and delivered core components of a distributed dispute-resolution platform that let customers dispute transactions online, cutting a high volume of dispute calls to agents.',
-      'Eligibility APIs let only qualifying VISA and MasterCard transactions into the flow. Spring Batch jobs handled case submission, chargeback processing and merchant credit checks, with BPM orchestration in Appian and Pega.',
+      'Eligibility APIs let only qualifying VISA and Mastercard transactions into the flow. Spring Batch jobs handled case submission, chargeback processing and merchant credit checks, with BPM orchestration in Appian and Pega.',
     ],
     stack: ['Spring Boot', 'Spring Batch', 'Spring Security', 'Oracle', 'Hibernate', 'OpenShift', 'AWS'],
     caption: 'Secured end to end with OpenShift TLS routes and CyberArk-managed credentials.',
     picture: {
       type: 'disputes',
       steps: ['Customer disputes online', 'Eligibility API', 'Case', 'Spring Batch'],
-      gate: ['VISA', 'MasterCard'],
+      gate: ['VISA', 'Mastercard'],
       outcomes: ['Chargeback', 'Merchant credit'],
     },
     facts: [
@@ -283,11 +294,11 @@ export const work = [
   {
     id: 'ethoca',
     numeral: '06',
-    name: 'Fraud · MasterCard',
+    name: 'Fraud · Mastercard',
     when: 'Barclays · 2019 – 2020',
-    title: 'Fighting fraud with MasterCard, end to end.',
+    title: 'Fighting fraud with Mastercard, end to end.',
     body: [
-      'For the bank’s fraud collaboration with MasterCard (Ethoca), I owned the integration end to end: I designed the request and response contracts, and built the Spring Boot services and Spring Batch jobs that send each case to Ethoca to be created, with transaction recovery verified so there is no net loss to the bank.',
+      'For the bank’s fraud collaboration with Mastercard (Ethoca), I owned the integration end to end: I designed the request and response contracts, and built the Spring Boot services and Spring Batch jobs that send each case to Ethoca to be created, with transaction recovery verified so there is no net loss to the bank.',
       'Hystrix kept the calls to Ethoca resilient when the other side misbehaved. MongoDB held the data for analysis, and Kibana dashboards showed the flow.',
     ],
     stack: ['Spring Boot', 'Spring Batch', 'MongoDB', 'Hystrix', 'Kibana', 'Jenkins', 'Karate'],
@@ -363,7 +374,7 @@ export const work = [
     name: 'Claude Code',
     layout: 'flip',
     when: 'Now',
-    title: 'Mastering Claude Code: loops, skills and MCP, with a human in the loop.',
+    title: 'Building with Claude Code: loops, skills and MCP, with a human in the loop.',
     body: [
       'I run Claude Code like any production tool: with guardrails. Loops take the busywork out of shipping code, skills teach it how we work, and nothing reaches a branch until a person has approved it.',
       'Alongside it: the Machine Learning Specialization (DeepLearning.AI), AI with Python, and Agentic AI.',
@@ -404,13 +415,12 @@ export const work = [
     name: 'GitHub',
     when: 'github.com/Santoshrt999',
     title: 'What I build when nobody assigns it.',
-    body: ['Six repos worth opening first, then the Java I wrote while learning.'],
+    body: ['Five repos worth opening first, then the Java I wrote while learning.'],
     repos: [
       { name: 'Java-Claude-Skills', lang: 'Claude Code skill', stars: 6, href: 'https://github.com/Santoshrt999/Java-Claude-Skills', blurb: 'Reviews legacy Java 8 and upgrades it to Java 21: a prioritized report, a score out of 100, then it applies the changes. Tuned for financial systems.' },
       { name: 'fix-proto-break-investigator', lang: 'Java 21 · Claude Code plugin', href: 'https://github.com/Santoshrt999/fix-proto-break-investigator', blurb: 'Ask Claude why a trade broke. A zero-dependency Java engine streams FIX logs and correlates every message; Claude writes the root cause with log-line evidence.' },
       { name: 'sysDesign-studio', lang: 'TypeScript · Next.js', href: 'https://github.com/Santoshrt999/sysDesign-studio', blurb: 'A learning app for system design: why each component exists, the trade-offs, what breaks under load, in a seven-stage interview flow.' },
       { name: 'Interactive-Story-Builder', lang: 'TypeScript · Python · Claude', href: 'https://github.com/Santoshrt999/Interactive-Story-Builder', blurb: 'StoryWeaver: an agentic storybook where the child is the co-author. A loop of story, image and vocabulary agents with memory.' },
-      { name: 'Interactive-World-Map', lang: 'Python · MapLibre', stars: 1, href: 'https://github.com/Santoshrt999/Interactive-World-Map', blurb: 'An open-source globe for climate, health and humanitarian data from World Bank, WHO and UN sources, with an AI insight panel.' },
       { name: 'gradient-forge', lang: 'TypeScript · Electron', href: 'https://github.com/Santoshrt999/gradient-forge', blurb: 'A desktop app for learning the core ML formulas: active-recall quizzes and a gradient descent playground.' },
     ],
     early: {
@@ -450,7 +460,7 @@ export const work = [
         { year: '2016', label: 'B.Tech, MGIT' },
         { year: '2017', label: 'MS, Northwest' },
         { year: '2018', label: 'Barclays: Identity' },
-        { year: '2019', label: 'Fraud · MasterCard' },
+        { year: '2019', label: 'Fraud · Mastercard' },
         { year: '2020', label: 'Digital Disputes' },
         { year: '2021', label: 'AVP · Trading' },
         { year: 'Now', label: 'Redesign · AI' },
@@ -478,6 +488,13 @@ export const contact = {
   name: 'Contact',
   heading: 'I’d love to hear from you.',
   body: 'If you’re a hiring manager or recruiter looking for a senior Java engineer, especially for concurrency-heavy, event-driven systems or for Java alongside AI, I’d be glad to talk. Thank you for reading this far.',
+};
+
+export const notFound = {
+  title: 'Page not found · Santosh Goteti',
+  heading: 'This page isn’t here.',
+  body: 'The link may be old or mistyped. Everything lives on one page.',
+  back: 'Back to the portfolio',
 };
 
 export const footer = {
