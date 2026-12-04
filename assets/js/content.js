@@ -24,7 +24,7 @@ export const site = {
   synthetic: 'Code, messages and identifiers in the pictures are illustrative samples, not production data.',
   url: 'https://santoshgoteti.pages.dev/',
   shareImage: 'assets/img/share.jpg',
-  shareAlt: 'Santosh Goteti, Senior Java Engineer: I build Java systems that banks can’t afford to get wrong.',
+  shareAlt: 'Santosh Goteti: Senior Java engineer for trading, fraud and disputes.',
   jobTitle: 'Senior Java Engineer',
   employer: 'Barclays',
 };
@@ -68,10 +68,10 @@ export const field = [
 export const fieldGlow = [1, 2];
 
 export const hero = {
-  title: 'I build Java systems that banks can’t afford to get wrong.',
-  sign: ['Santosh Goteti', 'Senior Java Engineer', 'AVP, Barclays'],
+  title: 'Senior Java engineer for trading, fraud and disputes.',
+  sign: ['Santosh Goteti', 'AVP, Barclays'],
   summary:
-    '10 years of Java in investment banking: trading, fraud and disputes. Concurrency is my specialty. Building with Claude Code is what I’m doing next.',
+    '10 years of Java in investment banking. Concurrency is my specialty. Building with Claude Code is what I’m doing next.',
   scroll: 'Scroll through the work',
   /** Buttons under the summary: ids from `links`, the first is the main one. */
   cta: [
